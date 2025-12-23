@@ -1,0 +1,26 @@
+<div class="w-full h-full bg-terminal-black/90 p-4 font-mono text-terminal-green lg:text-lg text-sm overflow-hidden flex flex-col" style="text-shadow: 0 0 5px #00ff00;">
+  <div #scrollContainer class="flex-1 overflow-y-auto terminal-scrollbar space-y-1">
+    <ng-container *ngFor="let line of history">
+      <!-- Regular text line -->
+      <div *ngIf="!line.isHtml" class="break-words leading-tight whitespace-pre-wrap">
+        {{ line.text }}<span *ngIf="isBooting && history.indexOf(line) === history.length - 1" class="animate-pulse">_</span>
+      </div>
+      <!-- HTML line (for links) -->
+      <div *ngIf="line.isHtml" class="break-words leading-tight" [innerHTML]="line.text"></div>
+    </ng-container>
+    <div *ngIf="!isBooting" class="flex">
+      <span class="mr-2">&gt;</span>
+      <input #cmdInput 
+             type="text" 
+             [(ngModel)]="inputVal" 
+             (keydown.enter)="handleEnter()"
+             (keydown)="onKeyDown($event)"
+             [disabled]="inputDisabled"
+             class="bg-transparent border-none outline-none flex-1 text-terminal-green placeholder-terminal-green/50 caret-terminal-green"
+             autofocus 
+             spellcheck="false"
+             autocomplete="off" />
+      <span class="animate-pulse">_</span>
+    </div>
+  </div>
+</div>
